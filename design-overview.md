@@ -11,6 +11,18 @@ We can provide different methods for using the submission interface by taking ad
 
 A submission is identified by the URL it was submitted to. The submission URL contains the name of the course, assignment and optionally the user submitting the assignment. An example of a submission URL could be
 
-`http://onlineta.org/osm-2015/week3/bad455`.
+`http://onlineta.org/osm-2015/week3/bad455`
+for an user-identifiable submission and
+`http://onlineta.org/osm-2015/week3`
+for an anonymous submission.
 
-Alternatively, t
+Alternatively, the required information could be provided as subdomains e.g.:
+`http://week3.osm-2015.onlineta.org/`.
+
+The naming scheme for courses, assignments and users can be decided on at a very late stage of system acceptance testing. Even post final deployment.
+
+Using sub-domains possibly has superior support for load-balancing between different servers since we can control which server receives a submission depending on which IP-address we let a subdomain resolve to. By using a very short TTL for a subdomain, we should be able to move courses, assignments and/or groups of users between servers relatively quickly. This method, however, requires significant testing to make sure that we can reliably depend on the low TTL value being honored by all intermediate caching DNS-servers. Cloudfront utilizes relatively short TTL values (5 minutes) to do load balancing, Microsoft AD also depends on being able to control which servers clients connect to by changing DNS-entries with short TTL's. However, in an AD-deployment it's usually safe to assume that all (if any) caching DNS-servers between the server and client are under the control of the organization responsible for running the AD-deployment.
+
+When using HTTP for submission, an alternate way of redirecting submissions between servers is 
+
+
