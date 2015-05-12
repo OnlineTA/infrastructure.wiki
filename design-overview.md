@@ -66,7 +66,7 @@ different server.
 It should be noted that implementing support for distributing/scaling
 assignment assessment across multiple servers is not a primary
 objective of this project. Rather, we want to make sure that our
-design supports transparent (where possible) addition of such
+design and public interfaces supports transparent (where possible) addition of such
 capabilities in the future.
 
 ## Returning assessment to the student
